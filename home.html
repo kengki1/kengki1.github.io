@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokoKu - Belanja Online</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <header>
+    <a href="home.html" class="logo"><i class="fas fa-shopping-bag"></i> TokoKu</a>
+    <nav>
+      <a href="home.html"><i class="fas fa-home"></i> Beranda</a>
+      <a href="index.php"><i class="fas fa-box"></i> Produk</a>
+      <a href="cart.php"><i class="fas fa-shopping-cart"></i> Keranjang</a>
+      <?php if (isset($_SESSION['user'])): ?>
+        <a href="profile.php"><i class="fas fa-user"></i> Profil</a>
+        <a href="logout.php"><i class="fas fa-sign-out-alt"></i> Logout (<?= $_SESSION['user']['username'] ?>)</a>
+      <?php else: ?>
+        <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+        <a href="register.php"><i class="fas fa-user-plus"></i> Daftar</a>
+      <?php endif; ?>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-banner">
+        <img src="images/banner.jpg" alt="Banner TokoKu" class="hero-image">
+        <div class="hero-content">
+          <h2>TokoKu – Belanja Mudah, Harga Bersahabat</h2>
+          <p>Platform belanja online terpercaya dengan ribuan produk berkualitas tinggi dan pengiriman cepat ke seluruh Indonesia.</p>
+          <a href="index.php" class="btn-hero"><i class="fas fa-shopping-cart"></i> Belanja Sekarang</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategori Produk -->
+    <section class="categories">
+      <h2>Kategori Produk</h2>
+      <div class="category-container">
+        <div class="category-card">
+          <i class="fas fa-tshirt"></i>
+          <h3>Fashion</h3>
+          <p>Pakaian & Aksesoris</p>
+        </div>
+        <div class="category-card">
+          <i class="fas fa-laptop"></i>
+          <h3>Elektronik</h3>
+          <p>Gadget & Peralatan</p>
+        </div>
+        <div class="category-card">
+          <i class="fas fa-heart"></i>
+          <h3>Kecantikan</h3>
+          <p>Perawatan & Kosmetik</p>
+        </div>
+        <div class="category-card">
+          <i class="fas fa-utensils"></i>
+          <h3>Makanan</h3>
+          <p>Sembako & Camilan</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produk Unggulan Static -->
+    <section class="featured-products">
+      <h2>Produk Unggulan</h2>
+      <div class="produk-container">
+        <div class="card">
+          <div class="badge">🔥 Terlaris</div>
+          <img src="images/cth1.webp" alt="Produk Unggulan 1">
+          <h3>Produk Unggulan 1</h3>
+          <p class="harga">Rp 150.000</p>
+        </div>
+        <div class="card">
+          <div class="badge">⭐ Rekomendasi</div>
+          <img src="images/4.png" alt="Produk Unggulan 2">
+          <h3>Produk Unggulan 2</h3>
+          <p class="harga">Rp 250.000</p>
+        </div>
+        <div class="card">
+          <div class="badge">⭐ Rekomendasi</div>
+          <img src="images/cth1.webp" alt="Produk Unggulan 3">
+          <h3>Produk Unggulan 3</h3>
+          <p class="harga">Rp 100.000</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo & Diskon -->
+    <section class="promo">
+      <h2>Promo Spesial</h2>
+      <div class="promo-container">
+        <div class="promo-card">
+          <i class="fas fa-shipping-fast"></i>
+          <h3>Gratis Ongkir</h3>
+          <p>Untuk semua pembelian di atas Rp 100.000</p>
+        </div>
+        <div class="promo-card">
+          <i class="fas fa-bolt"></i>
+          <h3>Flash Sale</h3>
+          <p>Diskon hingga 70% - Terbatas!</p>
+        </div>
+        <div class="promo-card">
+          <i class="fas fa-percent"></i>
+          <h3>Diskon 50%</h3>
+          <p>Pada produk terpilih hari ini</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section class="testimonials">
+      <h2>Testimoni Pelanggan</h2>
+      <div class="testimonial-container">
+        <div class="testimonial-card">
+          <img src="images/avatar1.jpg" alt="Pelanggan 1" class="avatar">
+          <p>"Produk berkualitas dan pengiriman cepat! Sangat puas belanja di TokoKu."</p>
+          <h4>- Andi S.</h4>
+        </div>
+        <div class="testimonial-card">
+          <img src="images/avatar2.jpg" alt="Pelanggan 2" class="avatar">
+          <p>"Harga terjangkau dan pelayanan ramah. Rekomendasi banget!"</p>
+          <h4>- Sari W.</h4>
+        </div>
+        <div class="testimonial-card">
+          <img src="images/avatar3.jpg" alt="Pelanggan 3" class="avatar">
+          <p>"Gratis ongkir bikin belanja makin hemat. Terima kasih TokoKu!"</p>
+          <h4>- Budi K.</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section class="about">
+      <h2>Tentang Kami</h2>
+      <p>TokoKu adalah platform belanja online terpercaya yang menyediakan produk berkualitas dengan harga terjangkau. Kami berkomitmen memberikan pengalaman belanja terbaik untuk Anda, dengan pengiriman cepat dan dukungan pelanggan 24/7.</p>
+    </section>
+
+    <!-- Fitur Kami -->
+    <section class="features">
+      <h2>Fitur Kami</h2>
+      <div class="feature-container">
+        <div class="feature-card">
+          <i class="fas fa-truck"></i>
+          <h3>Pengiriman Cepat</h3>
+          <p>Pengiriman ke seluruh Indonesia dengan jasa terpercaya.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Aman & Terpercaya</h3>
+          <p>Transaksi aman dengan sistem keamanan terbaik.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-headset"></i>
+          <h3>Dukungan 24/7</h3>
+          <p>Tim support siap membantu kapan saja.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="scrolling-text">Selamat datang di TokoKu - Belanja online mudah dan aman - Temukan produk terbaik dengan harga terjangkau - Pengiriman cepat ke seluruh Indonesia</div>
+    <p>&copy; 2023 TokoKu. Semua hak dilindungi.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
